@@ -1,0 +1,12 @@
+# .gitlab-ci.yml
+image: python:3.11
+
+before_script:
+  - python --version
+  - pip install -r requirements.txt
+
+autotests:
+  script:
+    - echo "🚀 Запуск автотестов в GitLab CI..."
+    - python -m pytest tests/ -v
+    - echo "✅ Тесты завершены"
