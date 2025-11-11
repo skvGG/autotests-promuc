@@ -152,3 +152,82 @@ def access_with_token(access_token: str, endpoint: str = "/api/protected"):
 
     response = httpx.get(f"{base_api_url}{endpoint}", headers=headers, verify=False)
     return response
+
+
+def get_user_info(access_token: str):
+    """
+    Получение информации о пользователе
+    """
+    userinfo_url = os.getenv("BASE_URL").replace("/token", "/userinfo")
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json"
+    }
+
+    response = httpx.get(userinfo_url, headers=headers, verify=False)
+    return response
+
+
+def start_shift(access_token: str, user_data: dict):
+    """
+    Начало смены пользователя
+    """
+    base_api_url = "https://test.promuc.local/api"
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json"
+    }
+
+    response = httpx.post(f"{base_api_url}/shift/start",
+                          json=user_data, headers=headers, verify=False)
+    return response
+
+
+def pause_shift(access_token: str, pause_data: dict):
+    """
+    Пауза смены
+    """
+    base_api_url = "https://test.promuc.local/api"
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json"
+    }
+
+    response = httpx.post(f"{base_api_url}/shift/pause",
+                          json=pause_data, headers=headers, verify=False)
+    return response
+
+
+def end_shift(access_token: str, end_data: dict):
+    """
+    Завершение смены
+    """
+    base_api_url = "https://test.promuc.local/api"
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json"
+    }
+
+    response = httpx.post(f"{base_api_url}/shift/end",
+                          json=end_data, headers=headers, verify=False)
+    return response
+
+
+def assign_user_to_location(access_token: str, assignment_data: dict):
+    """
+    Назначение пользователя на локацию
+    """
+    base_api_url = "https://test.promuc.local/api"
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json"
+    }
+
+    response = httpx.post(f"{base_api_url}/user_to_location",
+                          json=assignment_data, headers=headers, verify=False)
+    return response

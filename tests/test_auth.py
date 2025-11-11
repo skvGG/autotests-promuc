@@ -215,17 +215,17 @@ def test_access_with_invalid_token():
             expected_status_codes = [401, 403]  # Unauthorized или Forbidden
 
             if response.status_code in expected_status_codes:
-                print(f"   ✅ Корректно отклонен ({response.status_code})")
+                print(f"✅ Корректно отклонен ({response.status_code})")
                 successful_tests += 1
             elif response.status_code == 404:
-                print(f"   ⚠️  Endpoint не найден (404) - проверь URL")
+                print(f"⚠️  Endpoint не найден (404) - проверь URL")
             elif response.status_code == 200:
-                print(f"   ❗ ОПАСНО: Получили доступ с невалидным токеном!")
+                print(f"❗ ОПАСНО: Получили доступ с невалидным токеном!")
             else:
-                print(f"   📍 Неожиданный статус: {response.status_code}")
+                print(f"📍 Неожиданный статус: {response.status_code}")
 
         except Exception as e:
-            print(f"   ❌ Ошибка при запросе: {e}")
+            print(f"❌ Ошибка при запросе: {e}")
 
     # 4. Тест: доступ без токена
     print(f"🔬 Тест {total_tests}/{total_tests}: Без токена")
@@ -234,13 +234,13 @@ def test_access_with_invalid_token():
         response = httpx.get(f"{base_api_url}/api/protected", verify=False)
 
         if response.status_code in [401, 403]:
-            print("   ✅ Корректно отклонен (нет токена)")
+            print("✅ Корректно отклонен (нет токена)")
             successful_tests += 1
         else:
-            print(f"   📍 Статус без токена: {response.status_code}")
+            print(f"📍 Статус без токена: {response.status_code}")
 
     except Exception as e:
-        print(f"   ❌ Ошибка при запросе без токена: {e}")
+        print(f"❌ Ошибка при запросе без токена: {e}")
 
     # 5. Итоги
     print(f"\n📊 ИТОГ: {successful_tests}/{total_tests} тестов прошли успешно")
